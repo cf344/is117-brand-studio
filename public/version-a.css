@@ -1,86 +1,134 @@
-/* Version A only: compact retail layout with checkout beside the product. */
+/* Version A: an editorial styling board with a separate shopping panel. */
 body {
-  background: #fff;
+  background: #f8f2e9;
 }
 
 .starter-notice {
-  background: var(--color-ink);
-  color: var(--color-white);
+  background: #342b25;
+  color: #fff;
 }
 
-#main {
-  width: min(calc(100% - 4rem), 1440px);
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
-  gap: 2rem;
-  align-items: start;
-  padding-top: 2rem;
+.site-header {
+  min-height: 80px;
 }
 
-#main > .wrap {
-  width: 100%;
+.main-nav {
+  flex-wrap: wrap;
 }
 
 .product-section {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.5rem;
-  padding-block: 0 2rem;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: 2rem 3rem;
 }
 
-.product-visual {
-  border: 1px solid var(--color-line);
-  border-radius: 12px;
-  overflow: hidden;
+.inspo-board {
+  min-width: 0;
 }
 
-.product-visual .shirt-image {
-  max-height: 420px;
+.inspo-board h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3rem, 6vw, 6rem);
+  letter-spacing: -0.06em;
+  margin-block: 0.3rem 1.2rem;
+}
+
+.inspo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.inspo-tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.65rem;
+  background: #fff;
+  border: 1px solid #c9bdb0;
+  text-decoration: none;
+  box-shadow: 3px 4px 0 #e3d7c8;
+}
+
+.inspo-tile:nth-child(2),
+.inspo-tile:nth-child(3) {
+  background: #e7ded1;
+}
+
+.inspo-tile img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: contain;
+  background: #f5f4ed;
+}
+
+.inspo-tile span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.7rem 0.2rem 0.2rem;
+  text-transform: uppercase;
+}
+
+.inspo-tile:hover {
+  border-color: #342b25;
+  text-decoration: underline;
+}
+
+.inspo-note {
+  font-family: Georgia, serif;
+  font-style: italic;
+  margin-top: 1.2rem;
+  text-align: center;
+  font-size: 1.15rem;
 }
 
 .product-information {
-  padding: 0;
+  max-width: none;
+  background: #fff;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  border: 1px solid #c9bdb0;
+  margin-top: 2rem;
 }
 
 .product-information h1 {
-  font-size: clamp(2rem, 3vw, 3.2rem);
-  margin-top: 0.75rem;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.3rem, 4vw, 4rem);
+  margin-top: 1rem;
 }
 
 .product-intro {
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
 
 .price-row {
-  margin-block: 1rem;
+  margin-block: 1.2rem;
 }
 
-.size-option span,
+.size-option span {
+  background: #fff;
+}
+
 .add-button {
-  border-radius: 6px;
+  background: #342b25;
+  color: #fff;
 }
 
 .bag-section {
-  display: block;
-  background: var(--color-paper);
-  border: 1px solid var(--color-line);
-  border-radius: 12px;
-  padding: 1.5rem;
-}
-
-.bag-section h2 {
-  font-size: 1.8rem;
-  margin-bottom: 1rem;
+  background: #fff;
+  border: 1px solid #c9bdb0;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  margin-bottom: 2rem;
 }
 
 .bag-details #checkout,
 #place-order {
-  width: 100%;
-  justify-content: center;
   margin-block: 1rem;
-  background: var(--color-ink);
-  color: var(--color-white);
+  background: #342b25;
+  color: #fff;
 }
 
 .bag-details button:disabled {
@@ -88,51 +136,26 @@ body {
 }
 
 #checkout-panel {
-  margin-block: 1rem;
   padding-block: 1rem;
-  border-block: 1px solid var(--color-line);
-}
-
-.outfit-section {
-  grid-column: 1 / -1;
-  padding-block: 2rem;
-}
-
-.outfit-section h2 {
-  font-size: 2rem;
+  border-block: 1px solid #c9bdb0;
 }
 
 .outfit-card {
-  background: var(--color-white);
-  border: 1px solid var(--color-line);
-  border-radius: 12px;
-}
-
-.outfit-illustration {
-  max-height: 180px;
-}
-
-.main-nav {
-  flex-wrap: wrap;
-}
-
-@media (width <= 1050px) {
-  #main {
-    grid-template-columns: 1fr;
-  }
+  background: #fff;
+  border: 1px solid #c9bdb0;
 }
 
 @media (width <= 760px) {
-  #main {
-    width: calc(100% - 2.5rem);
+  .product-section {
+    grid-template-columns: 1fr;
     gap: 1.5rem;
   }
 
-  .product-section {
-    grid-template-columns: 1fr;
+  .product-information {
+    margin-top: 0;
   }
 
-  .product-visual .shirt-image {
-    max-height: 260px;
+  .inspo-tile span {
+    font-size: 0.62rem;
   }
 }
