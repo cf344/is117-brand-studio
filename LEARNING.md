@@ -63,3 +63,14 @@ AI-drafted task evidence, not a transcript or grade. This file may be public: re
 
 - **Learner observation:** Tab reached the shopping-bag icon with visible focus; Enter opened the bag; the selected item was displayed correctly — passed (learner report).
 - **Scope:** This verifies the reported keyboard path to the bag, not full-site accessibility. An independent reviewer retry and sizing-note-specific keyboard check remain undocumented.
+
+## December 7 — Build A/B automated evidence
+
+- [Version A: shopping first](https://cf344.github.io/is117-brand-studio/version-a.html)
+- [Version B: original storefront](https://cf344.github.io/is117-brand-studio/)
+- [Verified workflow](https://github.com/cf344/is117-brand-studio/actions/runs/47987832210): 18 Chromium tests passed; Pages published.
+- Both versions passed missing-size rejection, size M selection, two-shirt checkout for USD 56, confirmation, exact reference and total persistence after reload, bag clearing and disabled empty checkout.
+- Version A test order: `OH-4f0a7cbf-f607-4930-95d3-204bba68cf80`, USD 56.
+- Version B test order: `OH-1127fb89-2968-4efc-be25-30cdc2ec4456`, USD 56.
+- These are isolated automated browser orders, not orders in the learner's personal browser. Storage uses localStorage, not SQLite. No real payment or personal information is collected.
+- AI helped implement the shared checkout, Version A layout and browser tests, and inspected the actual workflow logs. Independent classmate comparison, learner browser observations and final launch choice remain pending.
