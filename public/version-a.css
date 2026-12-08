@@ -1,0 +1,25 @@
+.product-section {
+  align-items: start;
+}
+
+.product-information .product-description {
+  margin-bottom: 0.5rem;
+}
+
+.product-information h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.product-visual .shirt-image {
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.bag-details #checkout {
+  display: block;
+  margin-top: 1rem;
+}
+
+#checkout-panel {
+  margin-top: 1rem;
+}
