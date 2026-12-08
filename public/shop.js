@@ -1,5 +1,21 @@
 "use strict";
 
+const readSaved = (key, fallback) => {
+  try {
+    return JSON.parse(localStorage.getItem(`off-hours:${key}`)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const save = (key, value) => {
+  try {
+    localStorage.setItem(`off-hours:${key}`, JSON.stringify(value));
+  } catch {
+    // The demo remains usable when browser storage is unavailable.
+  }
+};
+
 (() => {
   const form = document.querySelector("#product-form");
   if (!form) return;
@@ -10,7 +26,14 @@
   const bagItems = document.querySelector("#bag-items");
   const clearBag = document.querySelector("#clear-bag");
   const sizes = ["S", "M", "L", "XL"];
-  const bag = [];
+  const savedBag = readSaved("bag", []);
+  const bag = Array.isArray(savedBag)
+    ? savedBag.filter((size) => sizes.includes(size))
+    : [];
+  const savedSize = readSaved("size", "");
+  form.querySelectorAll('input[name="size"]').forEach((input) => {
+    input.checked = input.value === savedSize;
+  });
 
   const renderBag = () => {
     bagCount.textContent = String(bag.length);
@@ -39,12 +62,15 @@
 
     sizeError.hidden = true;
     bag.push(selected.value);
+    save("bag", bag);
+    save("size", selected.value);
     renderBag();
     const itemWord = bag.length === 1 ? "item" : "items";
     bagStatus.textContent = `Added a white T-shirt in size ${selected.value}. Your demo bag has ${bag.length} ${itemWord}.`;
   });
 
   form.addEventListener("change", () => {
+    save("size", form.querySelector('input[name="size"]:checked')?.value ?? "");
     sizeError.hidden = true;
     form.querySelectorAll('input[name="size"]').forEach((input) => {
       input.removeAttribute("aria-invalid");
@@ -53,14 +79,19 @@
 
   clearBag.addEventListener("click", () => {
     bag.length = 0;
+    save("bag", bag);
     renderBag();
     bagStatus.textContent =
       "Your demo bag is empty. Choose a size to try it again.";
     form.querySelector('input[name="size"]:checked')?.focus();
   });
+  renderBag();
+  if (bag.length) {
+    bagStatus.textContent = "Your saved demo bag has been restored.";
+  }
 })();
 
-// An optional, reversible styling choice; no storage or purchase requirement.
+// An optional, reversible styling choice; no purchase requirement.
 (() => {
   const choices = document.querySelectorAll("[data-outfit]");
   const result = document.querySelector("#outfit-result");
@@ -78,12 +109,18 @@
       choices.forEach((choice) => {
         choice.setAttribute("aria-pressed", String(choice === button));
       });
+      save("outfit", button.dataset.outfit);
       result.textContent = suggestions[button.dataset.outfit];
       next.hidden = false;
       reset.hidden = false;
     });
   });
+  const savedOutfit = readSaved("outfit", "");
+  choices.forEach((button) => {
+    if (button.dataset.outfit === savedOutfit) button.click();
+  });
   reset.addEventListener("click", () => {
+    save("outfit", "");
     choices.forEach((choice) => choice.setAttribute("aria-pressed", "false"));
     result.textContent =
       "No preference needed. All three ideas are yours to try.";
