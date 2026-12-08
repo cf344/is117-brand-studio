@@ -10,7 +10,7 @@
     <title>Off Hours — casual fits, your own pace</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
-    <script src="shop.js?v=20261208-persistence" defer></script>
+    <script src="shop.js?v=20261208-checkout" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -183,8 +183,21 @@
           <button id="clear-bag" class="text-button" type="button" disabled>
             Empty demo bag
           </button>
+          <button id="checkout" class="button" type="button" disabled>
+            Proceed to Checkout
+          </button>
+          <div id="checkout-panel" hidden>
+            <h3>Order summary</h3>
+            <p id="checkout-summary"></p>
+            <button id="place-order" class="button" type="button" disabled>
+              Place Demo Order
+            </button>
+          </div>
+          <p id="order-confirmation" role="status"></p>
+          <h3>Demo order history</h3>
+          <ul id="order-history" class="bag-items"></ul>
           <p class="field-help">
-            The demo bag is saved in this browser. There is no checkout.
+            The demo bag is saved in this browser. No real payment is collected.
           </p>
         </div>
       </section>
