@@ -15,9 +15,7 @@ test("demo checkout saves an order and clears the bag across reloads", async ({
   await page.reload();
   await expect(page.locator("#checkout-summary")).toBeVisible();
   await page.getByRole("button", { name: "Place Demo Order" }).click();
-  await expect(page.locator("#order-confirmation")).toContainText(
-    "Order confirmed",
-  );
+  await expect(page.locator("#order-confirmation")).toContainText("Order confirmed");
   await expect(page.locator("#bag-count")).toHaveText("0");
   await page.reload();
   await expect(page.locator("#order-history")).toContainText("$56");
