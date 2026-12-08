@@ -37,7 +37,7 @@ const save = (key, value) => {
     history.replaceChildren();
     orders.forEach((order) => {
       const item = document.createElement("li");
-      item.textContent = `${order.id} · ${order.date} · ${order.items.join(", ")} · ${order.total}`;
+      item.textContent = `${order.id} · ${order.date} · ${order.items.join(", ")} · ${String.fromCharCode(36)}${order.total}`;
       history.append(item);
     });
   };
@@ -58,7 +58,7 @@ const save = (key, value) => {
     if (placeOrder) placeOrder.disabled = bag.length === 0;
     if (summary) {
       summary.textContent = bag.length
-        ? `${bag.length} shirt(s) · Sizes: ${bag.join(", ")} · Total: ${bag.length * 28}`
+        ? `${bag.length} shirt(s) · Sizes: ${bag.join(", ")} · Total: ${String.fromCharCode(36)}${bag.length * 28}`
         : "Your bag is empty.";
     }
     bagItems.replaceChildren();
