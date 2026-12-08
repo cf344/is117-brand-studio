@@ -29,6 +29,10 @@ test("outfit preference is optional, reversible, and does not change the bag", a
   await expect(simple).toBeFocused();
   await layer.click();
   await page.reload();
+  await expect(layer).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#outfit-next")).toBeVisible();
+  await page.getByRole("button", { name: "Clear preference" }).click();
+  await page.reload();
   await expect(layer).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator("#outfit-next")).toBeHidden();
 });
@@ -42,6 +46,12 @@ test("a shopper can add a size without choosing an outfit preference", async ({
     .getByRole("button", { name: "Add to demo bag", exact: true })
     .click();
   await expect(page.locator("#bag-count")).toHaveText("1");
+  await page.reload();
+  await expect(page.locator("#bag-count")).toHaveText("1");
+  await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
+  await page.locator("#clear-bag").click();
+  await page.reload();
+  await expect(page.locator("#bag-count")).toHaveText("0");
   await expect(page.locator('[data-outfit][aria-pressed="true"]')).toHaveCount(
     0,
   );
