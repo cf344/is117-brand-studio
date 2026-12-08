@@ -25,6 +25,22 @@ const save = (key, value) => {
   const bagStatus = document.querySelector("#bag-status");
   const bagItems = document.querySelector("#bag-items");
   const clearBag = document.querySelector("#clear-bag");
+  const checkout = document.querySelector("#checkout");
+  const summary = document.querySelector("#checkout-summary");
+  const placeOrder = document.querySelector("#place-order");
+  const history = document.querySelector("#order-history");
+  const confirmation = document.querySelector("#order-confirmation");
+  const savedOrders = readSaved("orders", []);
+  const orders = Array.isArray(savedOrders) ? savedOrders : [];
+  const renderOrders = () => {
+    if (!history) return;
+    history.replaceChildren();
+    orders.forEach((order) => {
+      const item = document.createElement("li");
+      item.textContent = `${order.id} · ${order.date} · ${order.items.join(", ")} · ${order.total}`;
+      history.append(item);
+    });
+  };
   const sizes = ["S", "M", "L", "XL"];
   const savedBag = readSaved("bag", []);
   const bag = Array.isArray(savedBag)
@@ -38,6 +54,13 @@ const save = (key, value) => {
   const renderBag = () => {
     bagCount.textContent = String(bag.length);
     clearBag.disabled = bag.length === 0;
+    if (checkout) checkout.disabled = bag.length === 0;
+    if (placeOrder) placeOrder.disabled = bag.length === 0;
+    if (summary) {
+      summary.textContent = bag.length
+        ? `${bag.length} shirt(s) · Sizes: ${bag.join(", ")} · Total: ${bag.length * 28}`
+        : "Your bag is empty.";
+    }
     bagItems.replaceChildren();
     sizes.forEach((size) => {
       const quantity = bag.filter((item) => item === size).length;
@@ -85,6 +108,49 @@ const save = (key, value) => {
       "Your demo bag is empty. Choose a size to try it again.";
     form.querySelector('input[name="size"]:checked')?.focus();
   });
+  checkout?.addEventListener("click", () => {
+    document.querySelector("#checkout-panel").hidden = false;
+    save("checkout-open", true);
+    placeOrder.focus();
+  });
+  placeOrder?.addEventListener("click", () => {
+    if (!bag.length) return;
+    const order = {
+      id: `OH-${crypto.randomUUID()}`,
+      date: new Date().toLocaleDateString(),
+      items: sizes
+        .filter((size) => bag.includes(size))
+        .map(
+          (size) =>
+            `White T-shirt, size ${size} × ${bag.filter((item) => item === size).length}`,
+        ),
+      total: bag.length * 28,
+    };
+    const nextOrders = [order, ...orders];
+    try {
+      localStorage.setItem("off-hours:orders", JSON.stringify(nextOrders));
+      localStorage.setItem("off-hours:bag", "[]");
+    } catch {
+      confirmation.textContent =
+        "Unable to save your order. Please enable browser storage.";
+      return;
+    }
+    orders.unshift(order);
+    bag.length = 0;
+    renderBag();
+    renderOrders();
+    confirmation.textContent = `Order confirmed: ${order.id}. No payment collected.`;
+    bagStatus.textContent = "Your demo order is complete.";
+    document.querySelector("#checkout-panel").hidden = true;
+    save("checkout-open", false);
+  });
+  renderOrders();
+  if (orders.length && confirmation) {
+    confirmation.textContent = `Last demo order: ${orders[0].id}. No payment collected.`;
+  }
+  if (bag.length && readSaved("checkout-open", false) && checkout) {
+    document.querySelector("#checkout-panel").hidden = false;
+  }
   renderBag();
   if (bag.length) {
     bagStatus.textContent = "Your saved demo bag has been restored.";
