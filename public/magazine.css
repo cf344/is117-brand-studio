@@ -1,6 +1,7 @@
 .editorial-cover {
   padding-block: 3rem;
-  background: linear-gradient(115deg, #f9c9d5, #fff0b8 60%, #d9c5ef);
+  overflow: hidden;
+  background: linear-gradient(115deg, #f4b8c9, #fff0b8 60%, #c4a8e5);
   padding-inline: clamp(1rem, 4vw, 4rem);
   border-bottom: 1px solid #342b25;
 }
@@ -94,4 +95,52 @@ body {
 
 .magazine-gallery figure {
   margin: 0;
+}
+
+.cover-collage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 1rem;
+  margin-block: 2rem;
+}
+
+.cover-collage figure {
+  margin: 0;
+  padding: 0.7rem;
+  background: #fffaf2;
+  box-shadow: 5px 8px 0 #a51d3e;
+  transform: rotate(-4deg);
+}
+
+.cover-collage figure:nth-child(2) {
+  transform: rotate(3deg) scale(1.08);
+}
+
+.cover-collage figure:nth-child(3) {
+  transform: rotate(-2deg);
+}
+
+.cover-collage img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.cover-collage figcaption {
+  font-family: Georgia, serif;
+  font-style: italic;
+  padding-block: 0.6rem;
+}
+
+@media (width <= 600px) {
+  .cover-collage {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .cover-collage figure:nth-child(2) {
+    transform: rotate(2deg);
+  }
 }
