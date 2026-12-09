@@ -2,7 +2,7 @@
 
 (() => {
   const buttons = [...document.querySelectorAll("[data-mood]")];
-  const tiles = [...document.querySelectorAll(".inspo-tile")];
+  const tiles = [...document.querySelectorAll(".outfit-card")];
   const result = document.querySelector("#mood-result");
   if (!result || !buttons.length) return;
 
