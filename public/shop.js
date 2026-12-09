@@ -30,6 +30,27 @@ const save = (key, value) => {
   const placeOrder = document.querySelector("#place-order");
   const history = document.querySelector("#order-history");
   const confirmation = document.querySelector("#order-confirmation");
+  const details = document.querySelector("#checkout-details");
+  const review = document.querySelector("#checkout-review");
+  const customer = document.querySelector("#customer-summary");
+  const showDetails = () => {
+    if (!details) return;
+    details.hidden = false;
+    review.hidden = true;
+  };
+  details?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!details.reportValidity() || !bag.length) return;
+    const data = new FormData(details);
+    customer.textContent = `${data.get("full-name")} · ${data.get("email")} · ${data.get("address")}`;
+    details.hidden = true;
+    review.hidden = false;
+    placeOrder.focus();
+  });
+  document.querySelector("#edit-details")?.addEventListener("click", () => {
+    showDetails();
+    details.querySelector("input").focus();
+  });
   const savedOrders = readSaved("orders", []);
   const orders = Array.isArray(savedOrders) ? savedOrders : [];
   const renderOrders = () => {
@@ -102,6 +123,13 @@ const save = (key, value) => {
 
   clearBag.addEventListener("click", () => {
     bag.length = 0;
+    if (details) {
+      details.reset();
+      customer.textContent = "";
+      showDetails();
+      document.querySelector("#checkout-panel").hidden = true;
+      save("checkout-open", false);
+    }
     save("bag", bag);
     renderBag();
     bagStatus.textContent =
@@ -111,10 +139,19 @@ const save = (key, value) => {
   checkout?.addEventListener("click", () => {
     document.querySelector("#checkout-panel").hidden = false;
     save("checkout-open", true);
-    placeOrder.focus();
+    if (details) {
+      showDetails();
+      details.querySelector("input").focus();
+    } else {
+      placeOrder.focus();
+    }
   });
   placeOrder?.addEventListener("click", () => {
-    if (!bag.length) return;
+    if (
+      !bag.length ||
+      (details && (review.hidden || !details.checkValidity()))
+    )
+      return;
     const order = {
       id: `OH-${crypto.randomUUID()}`,
       date: new Date().toLocaleDateString(),
@@ -142,6 +179,9 @@ const save = (key, value) => {
     confirmation.textContent = `Order confirmed: ${order.id}. No payment collected.`;
     bagStatus.textContent = "Your demo order is complete.";
     document.querySelector("#checkout-panel").hidden = true;
+    details?.reset();
+    if (customer) customer.textContent = "";
+    showDetails();
     save("checkout-open", false);
   });
   renderOrders();
