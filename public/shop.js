@@ -147,11 +147,8 @@ const save = (key, value) => {
     }
   });
   placeOrder?.addEventListener("click", () => {
-    if (
-      !bag.length ||
-      (details && (review.hidden || !details.checkValidity()))
-    )
-      return;
+    if (!bag.length) return;
+    if (details && (review.hidden || !details.checkValidity())) return;
     const order = {
       id: `OH-${crypto.randomUUID()}`,
       date: new Date().toLocaleDateString(),
