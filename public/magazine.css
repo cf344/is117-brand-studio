@@ -52,3 +52,57 @@
   outline: 3px solid #805044;
   outline-offset: 3px;
 }
+
+body {
+  background: linear-gradient(135deg, #fce9e8, #fff4c9 55%, #e5d9f5);
+  color: #351329;
+}
+
+.starter-notice {
+  background: #a51d3e;
+  color: #fff;
+}
+
+.site-header {
+  border-bottom: 2px solid #a51d3e;
+}
+
+.editorial-cover {
+  background: linear-gradient(115deg, #f9c9d5, #fff0b8 60%, #d9c5ef);
+  padding-inline: clamp(1rem, 4vw, 4rem);
+}
+
+.editorial-cover h2 em {
+  color: #a51d3e;
+}
+
+.product-visual {
+  background: linear-gradient(145deg, #e7b5cc, #f9e5b1);
+}
+
+.mood-studio {
+  background: linear-gradient(120deg, #f9d2e0, #e4d7f7);
+}
+
+.outfit-card {
+  background: #fff4e9;
+  border: 1px solid #a51d3e;
+}
+
+.magazine-gallery {
+  padding-block: 2rem;
+}
+
+.magazine-gallery h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.magazine-gallery img {
+  width: 100%;
+  height: auto;
+}
+
+.magazine-gallery figure {
+  margin: 0;
+}
