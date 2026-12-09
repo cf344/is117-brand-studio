@@ -57,7 +57,7 @@
 }
 
 body {
-  background: linear-gradient(135deg, #fce9e8, #fff4c9 55%, #e5d9f5);
+  background: linear-gradient(135deg, #b84b70, #fff0ed 48%, #e9a9bd);
   color: #351329;
 }
 
@@ -68,13 +68,14 @@ body {
 
 .site-header {
   border-bottom: 2px solid #a51d3e;
+  background: linear-gradient(100deg, #291015, #831b3e 60%, #f4c6ce);
+  color: #fff;
 }
 
 .product-visual {
-  background: #7d183b;
-  color: #fff8ee;
-  padding: 1rem;
-  box-shadow: 8px 8px 0 #e4a3bb;
+  background: transparent;
+  color: #351329;
+  padding: 0;
 }
 
 .outfit-card {
@@ -149,7 +150,7 @@ body {
 }
 
 .product-section {
-  background: linear-gradient(125deg, #f5b9ce, #fff3df 65%, #e9c9ed);
+  background: linear-gradient(125deg, #e9a9bd, #fff0ed 65%, #f4c6ce);
   padding: clamp(1rem, 4vw, 3rem);
   margin-block: 2rem;
   border: 1px solid #a51d3e;
@@ -158,8 +159,8 @@ body {
 .product-visual .shirt-image {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  aspect-ratio: auto;
+  object-fit: contain;
 }
 
 .product-visual .image-caption {
@@ -171,6 +172,8 @@ body {
   font-family: Georgia, serif;
   font-size: clamp(2.8rem, 6vw, 5.5rem);
   font-weight: 400;
+  font-style: italic;
+  color: #791332;
   letter-spacing: -0.06em;
   line-height: 0.95;
 }
@@ -192,5 +195,5 @@ body {
 
 .product-information .size-option span {
   border-color: #a51d3e;
-  border-radius: 50%;
+  border-radius: 999px;
 }
