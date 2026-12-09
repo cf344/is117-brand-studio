@@ -2,7 +2,6 @@
 
 (() => {
   const buttons = [...document.querySelectorAll("[data-mood]")];
-  const tiles = [...document.querySelectorAll(".outfit-card")];
   const result = document.querySelector("#mood-result");
   if (!result || !buttons.length) return;
 
@@ -16,9 +15,6 @@
   const select = (index) => {
     buttons.forEach((button, i) => {
       button.setAttribute("aria-pressed", String(i === index));
-    });
-    tiles.forEach((tile, i) => {
-      tile.classList.toggle("is-selected", i === index);
     });
     result.textContent = looks[index];
   };
