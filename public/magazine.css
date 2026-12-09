@@ -71,7 +71,10 @@ body {
 }
 
 .product-visual {
-  background: linear-gradient(145deg, #e7b5cc, #f9e5b1);
+  background: #7d183b;
+  color: #fff8ee;
+  padding: 1rem;
+  box-shadow: 8px 8px 0 #e4a3bb;
 }
 
 .outfit-card {
@@ -143,4 +146,51 @@ body {
   .cover-collage figure:nth-child(2) {
     transform: rotate(2deg);
   }
+}
+
+.product-section {
+  background: linear-gradient(125deg, #f5b9ce, #fff3df 65%, #e9c9ed);
+  padding: clamp(1rem, 4vw, 3rem);
+  margin-block: 2rem;
+  border: 1px solid #a51d3e;
+}
+
+.product-visual .shirt-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.product-visual .image-caption {
+  background: #7d183b;
+  color: #fff8ee;
+}
+
+.product-information h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+
+.product-information h1 em {
+  color: #a51d3e;
+}
+
+.product-information .price {
+  font-family: Georgia, serif;
+  font-size: 2.5rem;
+}
+
+.product-information .add-button {
+  background: #7d183b;
+  color: #fff8ee;
+  border-color: #7d183b;
+}
+
+.product-information .size-option span {
+  border-color: #a51d3e;
+  border-radius: 50%;
 }
