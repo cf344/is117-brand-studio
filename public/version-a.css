@@ -159,3 +159,68 @@ body {
     font-size: 0.62rem;
   }
 }
+
+.editorial-cover {
+  padding-block: 3rem;
+  border-bottom: 1px solid #342b25;
+}
+
+.editorial-cover h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(3rem, 10vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  font-weight: 400;
+  margin-block: 1rem;
+}
+
+.editorial-cover h2 em {
+  color: #805044;
+}
+
+.mood-studio {
+  margin-block: 2rem;
+  padding: 1.5rem;
+  border: 1px solid #342b25;
+  background: #fff;
+}
+
+.mood-studio h2 {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+}
+
+.mood-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+
+.mood-controls button {
+  border: 1px solid #342b25;
+  background: #f8f2e9;
+  color: #342b25;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+}
+
+.mood-controls button[aria-pressed="true"] {
+  background: #342b25;
+  color: #fff;
+}
+
+.inspo-tile.is-selected {
+  outline: 3px solid #805044;
+  outline-offset: 3px;
+}
+
+.inspo-tile {
+  transition: transform 180ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inspo-tile:hover {
+    transform: translateY(-4px);
+  }
+}
