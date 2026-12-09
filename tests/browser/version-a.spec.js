@@ -24,7 +24,9 @@ test("Version A checkout persists orders and clears the bag", async ({
   await page.getByLabel("Shipping address").fill("123 Example Street");
   await page.getByRole("button", { name: "Continue to review" }).click();
   await expect(page.locator("#checkout-summary")).toBeVisible();
-  await expect(page.locator("#customer-summary")).toContainText("Demo Customer");
+  await expect(page.locator("#customer-summary")).toContainText(
+    "Demo Customer",
+  );
   await page.getByRole("button", { name: "Place Demo Order" }).click();
   const confirmation = page.locator("#order-confirmation");
   await expect(confirmation).toContainText("Order confirmed");
