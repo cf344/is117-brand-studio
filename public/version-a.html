@@ -11,7 +11,7 @@
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="version-a.css?v=20261208-lookbook" />
-    <script src="shop.js?v=20261208-checkout" defer></script>
+    <script src="shop.js?v=20261209-steps" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -165,7 +165,7 @@
           </form>
           <p class="demo-disclaimer">
             A classroom interaction using fictional product data. No real
-            payment or personal information is collected.
+            payment is collected. Use fictional customer details only.
           </p>
           <dl class="product-facts">
             <div>
@@ -211,11 +211,38 @@
             Proceed to Checkout
           </button>
           <div id="checkout-panel" hidden>
-            <h3>Order summary</h3>
-            <p id="checkout-summary"></p>
-            <button id="place-order" class="button" type="button" disabled>
-              Place Demo Order
-            </button>
+            <form id="checkout-details">
+              <h3>Step 1 — Customer details</h3>
+              <p class="field-help">Use fictional information only.</p>
+              <p>
+                <label for="checkout-email">Email address</label>
+                <input id="checkout-email" name="email" type="email" required />
+              </p>
+              <p>
+                <label for="checkout-name">Full name</label>
+                <input id="checkout-name" name="full-name" required />
+              </p>
+              <p>
+                <label for="checkout-address">Shipping address</label>
+                <textarea
+                  id="checkout-address"
+                  name="address"
+                  required
+                ></textarea>
+              </p>
+              <button class="button" type="submit">Continue to review</button>
+            </form>
+            <div id="checkout-review" hidden>
+              <h3>Step 2 — Review your order</h3>
+              <p id="customer-summary"></p>
+              <p id="checkout-summary"></p>
+              <button id="edit-details" class="text-button" type="button">
+                Edit details
+              </button>
+              <button id="place-order" class="button" type="button" disabled>
+                Place Demo Order
+              </button>
+            </div>
           </div>
           <p id="order-confirmation" role="status"></p>
           <h3>Demo order history</h3>
