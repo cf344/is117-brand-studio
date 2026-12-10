@@ -27,6 +27,8 @@ test("positive: a shopper can choose sizes, add items, and empty the demo bag", 
   await page
     .getByRole("button", { name: "Add to demo bag", exact: true })
     .click();
+   await expect(page.locator("#bag-count")).toHaveText("2");
+  await page.goto("/cart.html");
   await expect(page.locator("#bag-count")).toHaveText("2");
   await page
     .getByRole("button", { name: "Empty demo bag", exact: true })
@@ -49,6 +51,7 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await page.keyboard.press("Space");
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
+ await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("button", { name: "Add to demo bag", exact: true }),
@@ -57,8 +60,13 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await expect(page.locator("#bag-count")).toHaveText("1");
 });
 
-for (const route of ["/", "/styleguide.html", "/studio.html", "/signup.html"]) {
-  test(`page integrity and automated accessibility: ${route}`, async ({
+for (const route of [
+  "/",
+  "/styleguide.html",
+  "/studio.html",
+  "/signup.html",
+  "/cart.html",
+]) {  test(`page integrity and automated accessibility: ${route}`, async ({
     page,
   }) => {
     const failures = [];
