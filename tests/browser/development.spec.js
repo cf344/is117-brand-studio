@@ -76,6 +76,9 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
       "saved-js",
     );
 
+    await save("index.html", (html) =>
+      html.replace("</main>", '<img src="assets/white-shirt.svg" /></main>'),
+    );
     await save("assets/white-shirt.svg", (svg) =>
       svg.replace("<svg ", '<svg width="123" height="123" '),
     );
