@@ -73,6 +73,16 @@ for (const route of ["/", "/styleguide.html", "/studio.html", "/signup.html"]) {
     });
     await page.goto(route);
     await expect(page.getByRole("main")).toBeVisible();
+    await page.locator("img").evaluateAll((images) => {
+      for (const image of images) image.loading = "eager";
+    });
+    await expect
+      .poll(() =>
+        page.locator("img").evaluateAll((images) =>
+          images.every((image) => image.complete),
+        ),
+      )
+      .toBe(true);
     const brokenImages = await page
       .locator("img")
       .evaluateAll((images) =>
