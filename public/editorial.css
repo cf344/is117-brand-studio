@@ -41,7 +41,9 @@ body:has(.editorial-hero) .site-header a {
 }
 
 .campaign-copy h2 {
-  font: 400 clamp(2.5rem, 5vw, 5rem)/1.05 Georgia, serif;
+  font:
+    400 clamp(2.5rem, 5vw, 5rem) / 1.05 Georgia,
+    serif;
   margin: 0;
 }
 
