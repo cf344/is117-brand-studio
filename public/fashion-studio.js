@@ -31,7 +31,8 @@
   const buttons = [...document.querySelectorAll("[data-destination]")];
   const image = document.querySelector("#destination-image");
   const caption = document.querySelector("#destination-caption");
-  if (!image || !caption) return;
+  const style = document.querySelector("#destination-style");
+  if (!image || !caption || !style) return;
 
   const destinations = [
     ["paris", "Paris: Trench coat, pleated skirt, beret and gold jewelry."],
@@ -43,6 +44,15 @@
       "california",
       "California: Denim shorts, open shirt and beach accessories.",
     ],
+  ];
+
+  const styles = [
+    "photo-1529139574466-a303027c1d8b",
+    "photo-1503341504253-dff4815485f1",
+    "photo-1525507119028-ed4c629a60a3",
+    "photo-1521572163474-6864f9cf17ab",
+    "photo-1583743814966-8936f5b7be1a",
+    "photo-1523398002811-999ca8dec234",
   ];
 
   const photos = {
@@ -58,7 +68,9 @@
     button.addEventListener("click", () => {
       const [file, description] = destinations[index];
       image.src = `https://images.unsplash.com/${photos[file]}?w=1200&q=85`;
-      image.alt = description;
+      image.alt = button.textContent.trim() + " destination scenery";
+      style.src = `https://images.unsplash.com/${styles[index]}?w=600&q=80`;
+      style.alt = button.textContent.trim() + " fashion inspiration";
       caption.textContent = description;
       buttons.forEach((item, i) => {
         item.setAttribute("aria-pressed", String(i === index));
