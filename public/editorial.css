@@ -1,21 +1,21 @@
 /* Off Hours editorial direction — Version B only. */
-body:has(.editorial-hero) {
+body:is(.editorial-page, :has(.editorial-hero)) {
   background: #faf9f6;
   color: #29231f;
 }
 
-body:has(.editorial-hero) .starter-notice {
+body:is(.editorial-page, :has(.editorial-hero)) .starter-notice {
   background: #493c34;
   color: #fff;
 }
 
-body:has(.editorial-hero) .site-header {
+body:is(.editorial-page, :has(.editorial-hero)) .site-header {
   background: #faf9f6;
   color: #29231f;
   border-bottom: 1px solid #d8cfc4;
 }
 
-body:has(.editorial-hero) .site-header a {
+body:is(.editorial-page, :has(.editorial-hero)) .site-header a {
   color: #29231f;
 }
 
@@ -48,7 +48,7 @@ body:has(.editorial-hero) .site-header a {
 }
 
 .campaign-copy .button,
-body:has(.editorial-hero) .add-button {
+body:is(.editorial-page, :has(.editorial-hero)) .add-button {
   background: #493c34;
   color: #fff;
   border-color: #493c34;
@@ -60,31 +60,31 @@ body:has(.editorial-hero) .add-button {
   text-decoration: underline;
 }
 
-body:has(.editorial-hero) .product-section,
-body:has(.editorial-hero) .mood-studio {
+body:is(.editorial-page, :has(.editorial-hero)) .product-section,
+body:is(.editorial-page, :has(.editorial-hero)) .mood-studio {
   background: #faf9f6;
   border: 1px solid #d8cfc4;
 }
 
-body:has(.editorial-hero) .product-information h1,
-body:has(.editorial-hero) .travel-pair h3 {
+body:is(.editorial-page, :has(.editorial-hero)) .product-information h1,
+body:is(.editorial-page, :has(.editorial-hero)) .travel-pair h3 {
   color: #29231f;
   font-style: normal;
   letter-spacing: -0.035em;
 }
 
-body:has(.editorial-hero) .fashion-board {
+body:is(.editorial-page, :has(.editorial-hero)) .fashion-board {
   background: #e4dcd0;
   padding: 0;
 }
 
-body:has(.editorial-hero) .fashion-print {
+body:is(.editorial-page, :has(.editorial-hero)) .fashion-print {
   transform: none;
   box-shadow: none;
   background: #faf9f6;
 }
 
-body:has(.editorial-hero) .fashion-note {
+body:is(.editorial-page, :has(.editorial-hero)) .fashion-note {
   position: static;
   transform: none;
   box-shadow: none;
@@ -94,16 +94,16 @@ body:has(.editorial-hero) .fashion-note {
   background: #e4dcd0;
 }
 
-body:has(.editorial-hero) .featured-tee {
+body:is(.editorial-page, :has(.editorial-hero)) .featured-tee {
   background: #f2eee8;
 }
 
-body:has(.editorial-hero) .image-caption {
+body:is(.editorial-page, :has(.editorial-hero)) .image-caption {
   background: #493c34;
   color: #fff;
 }
 
-body:has(.editorial-hero) .size-option span {
+body:is(.editorial-page, :has(.editorial-hero)) .size-option span {
   border-radius: 0;
   border-color: #493c34;
 }
@@ -112,4 +112,53 @@ body:has(.editorial-hero) .size-option span {
   .editorial-hero {
     grid-template-columns: 1fr;
   }
+}
+
+.size-guide {
+  margin-block: 1rem;
+}
+
+.size-guide table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.size-guide th,
+.size-guide td {
+  padding: 0.5rem;
+  border-bottom: 1px solid #d8cfc4;
+  text-align: left;
+}
+
+.quantity-button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin-inline: 0.25rem;
+  border: 1px solid #493c34;
+  background: #faf9f6;
+  color: #493c34;
+  cursor: pointer;
+}
+
+.editorial-page {
+  --color-paper: #faf9f6;
+  --color-ink: #29231f;
+  --color-accent: #493c34;
+  --color-soft: #e4dcd0;
+  --color-muted: #65584e;
+}
+
+.editorial-page h1,
+.editorial-page h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.editorial-page .page-hero {
+  background: #e4dcd0;
+}
+
+.editorial-page .button-primary {
+  background: #493c34;
+  color: #fff;
 }
