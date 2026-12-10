@@ -38,6 +38,7 @@ test("outfit preference is optional, reversible, and does not change the bag", a
   await expect(page.locator("#outfit-next")).toBeHidden();
 });
 
+
 test("a shopper can add a size without choosing an outfit preference", async ({
   page,
 }) => {
@@ -50,8 +51,10 @@ test("a shopper can add a size without choosing an outfit preference", async ({
   await page.reload();
   await expect(page.locator("#bag-count")).toHaveText("1");
   await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
+  await page.goto("/cart.html");
+  await expect(page.locator("#bag-count")).toHaveText("1");
   await page.locator("#clear-bag").click();
-  await page.reload();
+  await page.goto("/");
   await expect(page.locator("#bag-count")).toHaveText("0");
   await expect(page.locator('[data-outfit][aria-pressed="true"]')).toHaveCount(
     0,
