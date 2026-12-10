@@ -73,16 +73,12 @@ for (const route of ["/", "/styleguide.html", "/studio.html", "/signup.html"]) {
     });
     await page.goto(route);
     await expect(page.getByRole("main")).toBeVisible();
-    await page.locator("img").evaluateAll((images) => {
-      for (const image of images) image.loading = "eager";
+    await page.evaluate(async () => {
+      for (const image of document.images) image.loading = "eager";
+      await Promise.allSettled(
+        Array.from(document.images, (img) => img.decode()),
+      );
     });
-    await expect
-      .poll(() =>
-        page.locator("img").evaluateAll((images) =>
-          images.every((image) => image.complete),
-        ),
-      )
-      .toBe(true);
     const brokenImages = await page
       .locator("img")
       .evaluateAll((images) =>
