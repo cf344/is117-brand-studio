@@ -1,0 +1,113 @@
+/* Off Hours editorial direction — Version B only. */
+body:has(.editorial-hero) {
+  background: #faf9f6;
+  color: #29231f;
+}
+
+body:has(.editorial-hero) .starter-notice {
+  background: #493c34;
+  color: #fff;
+}
+
+body:has(.editorial-hero) .site-header {
+  background: #faf9f6;
+  color: #29231f;
+  border-bottom: 1px solid #d8cfc4;
+}
+
+body:has(.editorial-hero) .site-header a {
+  color: #29231f;
+}
+
+.editorial-hero {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  background: #e4dcd0;
+}
+
+.editorial-hero img {
+  width: 100%;
+  height: clamp(320px, 48vw, 650px);
+  object-fit: cover;
+}
+
+.campaign-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  gap: 1rem;
+}
+
+.campaign-copy h2 {
+  font: 400 clamp(2.5rem, 5vw, 5rem)/1.05 Georgia, serif;
+  margin: 0;
+}
+
+.campaign-copy .button,
+body:has(.editorial-hero) .add-button {
+  background: #493c34;
+  color: #fff;
+  border-color: #493c34;
+  border-radius: 0;
+}
+
+.campaign-link {
+  color: #493c34;
+  text-decoration: underline;
+}
+
+body:has(.editorial-hero) .product-section,
+body:has(.editorial-hero) .mood-studio {
+  background: #faf9f6;
+  border: 1px solid #d8cfc4;
+}
+
+body:has(.editorial-hero) .product-information h1,
+body:has(.editorial-hero) .travel-pair h3 {
+  color: #29231f;
+  font-style: normal;
+  letter-spacing: -0.035em;
+}
+
+body:has(.editorial-hero) .fashion-board {
+  background: #e4dcd0;
+  padding: 0;
+}
+
+body:has(.editorial-hero) .fashion-print {
+  transform: none;
+  box-shadow: none;
+  background: #faf9f6;
+}
+
+body:has(.editorial-hero) .fashion-note {
+  position: static;
+  transform: none;
+  box-shadow: none;
+  max-width: none;
+  grid-column: 1 / -1;
+  color: #493c34;
+  background: #e4dcd0;
+}
+
+body:has(.editorial-hero) .featured-tee {
+  background: #f2eee8;
+}
+
+body:has(.editorial-hero) .image-caption {
+  background: #493c34;
+  color: #fff;
+}
+
+body:has(.editorial-hero) .size-option span {
+  border-radius: 0;
+  border-color: #493c34;
+}
+
+@media (width <= 700px) {
+  .editorial-hero {
+    grid-template-columns: 1fr;
+  }
+}
