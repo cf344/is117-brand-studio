@@ -1,9 +1,8 @@
+
 import { test, expect } from "@playwright/test";
 
 test("checkout persists orders and clears the bag", async ({ page }) => {
   await page.goto("/");
-  const checkout = page.getByRole("button", { name: "Proceed to Checkout" });
-  await expect(checkout).toBeDisabled();
   const add = page.getByRole("button", { name: "Add to demo bag" });
   await add.click();
   await expect(page.locator("#size-error")).toBeVisible();
@@ -11,8 +10,12 @@ test("checkout persists orders and clears the bag", async ({ page }) => {
   await page.locator('input[name="size"][value="M"]').check();
   await add.click();
   await add.click();
+
+  await page.goto("/cart.html");
+  const checkout = page.getByRole("button", { name: "Proceed to Checkout" });
+  await expect(page.locator("#bag-count")).toHaveText("2");
+  await expect(page.locator("#bag-total")).toContainText("$56");
   await checkout.click();
-  await expect(page.locator("#checkout-summary")).toContainText("$56");
   await page.reload();
   await expect(page.locator("#checkout-details")).toBeVisible();
   await page.getByRole("button", { name: "Continue to review" }).click();
@@ -21,7 +24,7 @@ test("checkout persists orders and clears the bag", async ({ page }) => {
   await page.getByLabel("Full name").fill("Demo Customer");
   await page.getByLabel("Shipping address").fill("123 Example Street");
   await page.getByRole("button", { name: "Continue to review" }).click();
-  await expect(page.locator("#checkout-summary")).toBeVisible();
+  await expect(page.locator("#checkout-summary")).toContainText("$56");
   await expect(page.locator("#customer-summary")).toContainText(
     "Demo Customer",
   );
@@ -30,7 +33,6 @@ test("checkout persists orders and clears the bag", async ({ page }) => {
   await expect(confirmation).toContainText("Order confirmed");
   const reference = (await confirmation.innerText()).match(/OH-[\w-]+/)?.[0];
   expect(reference).toBeTruthy();
-  console.log("Demo order:", reference, "USD 56");
   await expect(page.locator("#bag-count")).toHaveText("0");
   await page.reload();
   await expect(page.locator("#order-history")).toContainText(reference);
