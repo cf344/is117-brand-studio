@@ -4,7 +4,8 @@ test("outfit preference is optional, reversible, and does not change the bag", a
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".outfit-card")).toHaveCount(3);
+  await expect(page.locator(".outfit-card")).toHaveCount(0);
+  await expect(page.locator(".fashion-print")).toHaveCount(6);
   await expect(page.locator("#outfit-next")).toBeHidden();
   await expect(page.locator("#bag-count")).toHaveText("0");
   const simple = page.getByRole("button", {
