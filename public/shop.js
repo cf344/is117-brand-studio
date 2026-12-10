@@ -83,7 +83,8 @@ const save = (key, value) => {
         : "Your bag is empty.";
     }
     const total = document.querySelector("#bag-total");
-    if (total) total.textContent = `Subtotal: ${(bag.length * 28).toFixed(2)}`;
+    if (total)
+      total.textContent = `Subtotal: ${String.fromCharCode(36)}${(bag.length * 28).toFixed(2)}`;
     if (!bagItems) return;
     bagItems.replaceChildren();
     sizes.forEach((size) => {
