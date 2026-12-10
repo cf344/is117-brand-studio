@@ -1,3 +1,4 @@
+
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -27,7 +28,7 @@ test("positive: a shopper can choose sizes, add items, and empty the demo bag", 
   await page
     .getByRole("button", { name: "Add to demo bag", exact: true })
     .click();
-   await expect(page.locator("#bag-count")).toHaveText("2");
+  await expect(page.locator("#bag-count")).toHaveText("2");
   await page.goto("/cart.html");
   await expect(page.locator("#bag-count")).toHaveText("2");
   await page
@@ -51,7 +52,7 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await page.keyboard.press("Space");
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
- await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("button", { name: "Add to demo bag", exact: true }),
@@ -66,7 +67,8 @@ for (const route of [
   "/studio.html",
   "/signup.html",
   "/cart.html",
-]) {  test(`page integrity and automated accessibility: ${route}`, async ({
+]) {
+  test(`page integrity and automated accessibility: ${route}`, async ({
     page,
   }) => {
     const failures = [];
