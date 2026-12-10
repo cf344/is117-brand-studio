@@ -162,3 +162,10 @@ body:is(.editorial-page, :has(.editorial-hero)) .size-option span {
   background: #493c34;
   color: #fff;
 }
+
+/* Accessible text on dark editorial backgrounds. */
+.editorial-page .draft-label,
+.editorial-page .studio-ribbon .cycle,
+.editorial-page .studio-ribbon .micro-label {
+  color: #faf9f6;
+}
