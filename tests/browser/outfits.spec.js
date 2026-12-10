@@ -38,7 +38,6 @@ test("outfit preference is optional, reversible, and does not change the bag", a
   await expect(page.locator("#outfit-next")).toBeHidden();
 });
 
-
 test("a shopper can add a size without choosing an outfit preference", async ({
   page,
 }) => {
