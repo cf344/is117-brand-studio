@@ -139,7 +139,10 @@ const save = (key, value) => {
   });
 
   form?.addEventListener("change", () => {
-    save("size", form?.querySelector('input[name="size"]:checked')?.value ?? "");
+    save(
+      "size",
+      form?.querySelector('input[name="size"]:checked')?.value ?? "",
+    );
     sizeError.hidden = true;
     form?.querySelectorAll('input[name="size"]').forEach((input) => {
       input.removeAttribute("aria-invalid");
