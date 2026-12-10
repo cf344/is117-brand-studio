@@ -281,13 +281,17 @@ body {
   }
 }
 
-.tee-detail {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 18%;
+
+.featured-tee {
+  display: block;
+  width: 100%;
   height: auto;
-  z-index: 4;
-  background: #fff6e9;
-  transform: rotate(7deg);
+  max-height: 340px;
+  object-fit: contain;
+  background: #fff0ed;
+}
+
+#destination-image {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
