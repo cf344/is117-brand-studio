@@ -66,6 +66,12 @@ body:is(.editorial-page, :has(.editorial-hero)) .mood-studio {
   border: 1px solid #d8cfc4;
 }
 
+.editorial-page h1,
+.editorial-page h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
 body:is(.editorial-page, :has(.editorial-hero)) .product-information h1,
 body:is(.editorial-page, :has(.editorial-hero)) .travel-pair h3 {
   color: #29231f;
@@ -146,12 +152,6 @@ body:is(.editorial-page, :has(.editorial-hero)) .size-option span {
   --color-accent: #493c34;
   --color-soft: #e4dcd0;
   --color-muted: #65584e;
-}
-
-.editorial-page h1,
-.editorial-page h2 {
-  font-family: Georgia, serif;
-  font-weight: 400;
 }
 
 .editorial-page .page-hero {
