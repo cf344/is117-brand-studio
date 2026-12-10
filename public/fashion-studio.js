@@ -45,10 +45,19 @@
     ],
   ];
 
+  const photos = {
+    paris: "photo-1502602898657-3e91760cbb34",
+    alps: "photo-1464822759023-fed622ff2c3b",
+    "new-york": "photo-1518391846015-55a9cc003b25",
+    amalfi: "photo-1533105079780-92b9be482077",
+    tokyo: "photo-1540959733332-eab4deabeeaf",
+    california: "photo-1500530855697-b586d89ba3ee",
+  };
+
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => {
       const [file, description] = destinations[index];
-      image.src = "assets/travel-" + file + ".svg";
+      image.src = `https://images.unsplash.com/${photos[file]}?w=1200&q=85`;
       image.alt = description;
       caption.textContent = description;
       buttons.forEach((item, i) => {
